@@ -1,0 +1,1 @@
+Local browser launch failed. The Chromium wrapper reported that /usr/lib/chromium/chromium was missing. No local browser assertions ran.

@@ -1,0 +1,61 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_blank (test_api.APITests.test_blank) ... ok
+test_body_limit (test_api.APITests.test_body_limit) ... ok
+test_docs_openapi (test_api.APITests.test_docs_openapi) ... ok
+test_empty (test_api.APITests.test_empty) ... ok
+test_health (test_api.APITests.test_health) ... ok
+test_home (test_api.APITests.test_home) ... ok
+test_invalid_identifier_is_not_invalid_request (test_api.APITests.test_invalid_identifier_is_not_invalid_request) ... ok
+test_line_too_long (test_api.APITests.test_line_too_long) ... ok
+test_malformed_json_does_not_echo (test_api.APITests.test_malformed_json_does_not_echo) ... ok
+test_max_batch (test_api.APITests.test_max_batch) ... ok
+test_order_and_duplicates (test_api.APITests.test_order_and_duplicates) ... ok
+test_static_assets (test_api.APITests.test_static_assets) ... ok
+test_streaming_body_limit_without_content_length (test_api.APITests.test_streaming_body_limit_without_content_length) ... ok
+test_success_response (test_api.APITests.test_success_response) ... ok
+test_too_many (test_api.APITests.test_too_many) ... ok
+test_wrong_schema (test_api.APITests.test_wrong_schema) ... ok
+test_all_supported_classifications (test_validator.ValidatorTests.test_all_supported_classifications) ... ok
+test_all_supported_states (test_validator.ValidatorTests.test_all_supported_states) ... ok
+test_blank_lines (test_validator.ValidatorTests.test_blank_lines) ... ok
+test_cin_length (test_validator.ValidatorTests.test_cin_length) ... ok
+test_classification_format (test_validator.ValidatorTests.test_classification_format) ... ok
+test_classification_unknown (test_validator.ValidatorTests.test_classification_unknown) ... ok
+test_current_year (test_validator.ValidatorTests.test_current_year) ... ok
+test_duplicate (test_validator.ValidatorTests.test_duplicate) ... ok
+test_future_year (test_validator.ValidatorTests.test_future_year) ... ok
+test_government (test_validator.ValidatorTests.test_government) ... ok
+test_industry (test_validator.ValidatorTests.test_industry) ... ok
+test_internal_spaces_not_removed (test_validator.ValidatorTests.test_internal_spaces_not_removed) ... ok
+test_listed_company (test_validator.ValidatorTests.test_listed_company) ... ok
+test_listing (test_validator.ValidatorTests.test_listing) ... ok
+test_llpin (test_validator.ValidatorTests.test_llpin) ... ok
+test_llpin_length (test_validator.ValidatorTests.test_llpin_length) ... ok
+test_llpin_prefix (test_validator.ValidatorTests.test_llpin_prefix) ... ok
+test_llpin_suffix (test_validator.ValidatorTests.test_llpin_suffix) ... ok
+test_lowercase (test_validator.ValidatorTests.test_lowercase) ... ok
+test_missing_hyphen (test_validator.ValidatorTests.test_missing_hyphen) ... ok
+test_mixed_batch (test_validator.ValidatorTests.test_mixed_batch) ... ok
+test_multiple_errors (test_validator.ValidatorTests.test_multiple_errors) ... ok
+test_non_ascii (test_validator.ValidatorTests.test_non_ascii) ... ok
+test_nonprofit (test_validator.ValidatorTests.test_nonprofit) ... ok
+test_odisha_aliases (test_validator.ValidatorTests.test_odisha_aliases) ... ok
+test_opc (test_validator.ValidatorTests.test_opc) ... ok
+test_preserve_leading_zeros (test_validator.ValidatorTests.test_preserve_leading_zeros) ... ok
+test_private_company (test_validator.ValidatorTests.test_private_company) ... ok
+test_registration_format (test_validator.ValidatorTests.test_registration_format) ... ok
+test_state_format (test_validator.ValidatorTests.test_state_format) ... ok
+test_state_unknown (test_validator.ValidatorTests.test_state_unknown) ... ok
+test_unknown (test_validator.ValidatorTests.test_unknown) ... ok
+test_unlisted_company (test_validator.ValidatorTests.test_unlisted_company) ... ok
+test_unmapped_numeric_industry_not_invalid (test_validator.ValidatorTests.test_unmapped_numeric_industry_not_invalid) ... ok
+test_whitespace (test_validator.ValidatorTests.test_whitespace) ... ok
+test_wrong_hyphen (test_validator.ValidatorTests.test_wrong_hyphen) ... ok
+test_year_format (test_validator.ValidatorTests.test_year_format) ... ok
+test_zero_year (test_validator.ValidatorTests.test_zero_year) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.098s
+
+OK

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check the format and decode Indian CINs and LLPINs. No registration lookup or storage.">
+  <meta name="theme-color" content="#172642">
+  <title>CIN &amp; LLPIN Checker | Identifier validation</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to checker</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="CIN and LLPIN Checker home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Registry<span class="brand-emphasis">Check</span></span>
+      </a>
+      <nav aria-label="Resources">
+        <a href="#format-guide">Format guide</a>
+        <a href="/docs">API docs <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">CIN &amp; LLPIN Checker</h1>
+        <p>Validate Indian company and LLP identifiers in seconds. Understand every encoded field, identify formatting errors, and check multiple records at once.</p>
+      </div>
+      <div class="verification-notice">
+        <span class="info-icon" aria-hidden="true">i</span>
+        <div><strong>Format validation only</strong><p>Not an official MCA registration check. <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">Verify with MCA ↗</a></p></div>
+      </div>
+    </section>
+    <div class="workspace-grid">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="input-heading">Check identifiers</h2>
+            <p>Paste one CIN or LLPIN per line.</p>
+          </div>
+          <span class="limit-tag" id="identifier-limit">Up to 500</span>
+        </div>
+        <form id="check-form">
+          <div class="field-label">
+            <label for="identifiers">Identifiers</label>
+            <div class="text-actions">
+              <button type="button" id="load-example" class="text-button">Load example</button>
+              <span aria-hidden="true" class="action-divider"></span>
+              <button type="button" id="clear-input" class="text-button">Clear</button>
+            </div>
+          </div>
+          <textarea id="identifiers" name="identifiers" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"
+            aria-describedby="input-help input-count input-error" placeholder="L17110MH1973PLC019786&#10;U12345KA2020PTC000123&#10;AAA-1234"></textarea>
+          <div class="textarea-meta">
+            <p id="input-help">Whitespace and lowercase are normalized automatically.</p>
+            <span id="input-count" aria-live="polite">0 / 500</span>
+          </div>
+          <p id="input-error" class="input-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button id="validate-button" type="submit" class="primary-button"><span class="button-label">Validate identifiers</span><span id="button-icon" aria-hidden="true">→</span></button>
+            <span class="shortcut">Ctrl / ⌘ + Enter</span>
+          </div>
+        </form>
+      </section>
+      <aside class="panel guide-panel" id="format-guide" aria-labelledby="guide-heading">
+        <div class="panel-heading"><div><h2 id="guide-heading">How to read a CIN</h2><p>21 characters · 6 standard segments</p></div></div>
+        <div class="segment-strip" aria-label="Example CIN L 17110 MH 1973 PLC 019786">
+          <code>L</code><code>17110</code><code>MH</code><code>1973</code><code>PLC</code><code>019786</code>
+        </div>
+        <dl class="guide-list">
+          <div><dt><code>L</code></dt><dd><strong>Listing status</strong><span>Listed (L) or unlisted (U)</span></dd></div>
+          <div><dt><code>17110</code></dt><dd><strong>Industry code</strong><span>Five-digit activity code</span></dd></div>
+          <div><dt><code>MH</code></dt><dd><strong>State / UT</strong><span>Maharashtra</span></dd></div>
+          <div><dt><code>1973</code></dt><dd><strong>Incorporation year</strong><span>Year of formation</span></dd></div>
+          <div><dt><code>PLC</code></dt><dd><strong>Company classification</strong><span>Public limited company</span></dd></div>
+          <div><dt><code>019786</code></dt><dd><strong>Registration number</strong><span>Six-digit ROC number</span></dd></div>
+        </dl>
+        <div class="llp-guide">
+          <h3>LLPIN format <code>AAA-1234</code></h3>
+          <p>Three letters, a hyphen and four digits. State, year and industry information are not encoded.</p>
+        </div>
+      </aside>
+    </div>
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="results-heading">
+        <div><h2 id="results-heading" tabindex="-1">Validation results</h2><p id="results-description">A breakdown of your checked identifiers.</p></div>
+        <p class="result-notice" id="previous-results" hidden>Showing previous results. Validate again to refresh.</p>
+      </div>
+      <div class="panel empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3>Ready when you are</h3>
+        <p>Paste identifiers above or load the sample batch, then select Validate identifiers.</p>
+        <button class="secondary-button" type="button" id="empty-example">Try sample batch</button>
+      </div>
+      <div id="results-content" hidden>
+        <div class="summary-grid" aria-label="Batch summary">
+          <div class="summary-card"><span>Total checked</span><strong id="total-count">0</strong><small>Nonblank entries</small></div>
+          <div class="summary-card valid-card"><span>Valid format</span><strong id="valid-count">0</strong><small>Passes supported checks</small></div>
+          <div class="summary-card invalid-card"><span>Invalid format</span><strong id="invalid-count">0</strong><small>Needs attention</small></div>
+          <div class="summary-card"><span>Companies</span><strong id="companies-count">0</strong><small>CIN candidates</small></div>
+          <div class="summary-card"><span>LLPs</span><strong id="llps-count">0</strong><small>LLPIN candidates</small></div>
+        </div>
+        <div class="panel result-panel">
+          <div class="result-toolbar">
+            <div class="filters" role="group" aria-label="Filter results">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="valid" aria-pressed="false">Valid</button>
+              <button type="button" data-filter="invalid" aria-pressed="false">Invalid</button>
+              <button type="button" data-filter="companies" aria-pressed="false">Companies</button>
+              <button type="button" data-filter="llps" aria-pressed="false">LLPs</button>
+            </div>
+            <p id="result-count" aria-live="polite"></p>
+          </div>
+          <div class="table-container">
+            <table id="results-table">
+              <caption class="sr-only">Identifier format validation and decoded fields</caption>
+              <thead><tr>
+                <th scope="col">Status</th><th scope="col">Identifier</th><th scope="col">Entity</th><th scope="col">Listing</th>
+                <th scope="col">State / UT</th><th scope="col">Year</th><th scope="col">Classification</th><th scope="col">Validation details</th>
+              </tr></thead>
+              <tbody id="result-rows"></tbody>
+            </table>
+            <div id="filter-empty" class="filter-empty" hidden>No identifiers match this filter.</div>
+          </div>
+          <div id="pagination" class="pagination" hidden>
+            <button type="button" class="secondary-button" id="previous-page">← Previous</button>
+            <span id="page-label" aria-live="polite"></span>
+            <button type="button" class="secondary-button" id="next-page">Next →</button>
+          </div>
+        </div>
+      </div>
+      <p id="status-message" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <p>RegistryCheck · Independent format validation tool. Submitted identifiers are not stored.</p>
+    <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Corporate Affairs ↗</a>
+  </footer>
+</body>
+</html>

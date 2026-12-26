@@ -1,0 +1,50 @@
+"""Supported CIN state codes. Coverage and evidence: docs/research.md.
+
+Legacy codes are not silently converted to current geopolitical codes.
+"""
+STATES: dict[str, str] = {
+    "AN": "Andaman and Nicobar Islands",
+    "AP": "Andhra Pradesh",
+    "AR": "Arunachal Pradesh",
+    "AS": "Assam",
+    "BR": "Bihar",
+    "CH": "Chandigarh",
+    "CT": "Chhattisgarh",
+    "DD": "Daman and Diu (legacy territory)",
+    "DL": "Delhi",
+    "DN": "Dadra and Nagar Haveli (legacy territory)",
+    "GA": "Goa",
+    "GJ": "Gujarat",
+    "HR": "Haryana",
+    "HP": "Himachal Pradesh",
+    "JK": "Jammu and Kashmir (encoded region)",
+    "JH": "Jharkhand",
+    "KA": "Karnataka",
+    "KL": "Kerala",
+    "LD": "Lakshadweep",
+    "MP": "Madhya Pradesh",
+    "MH": "Maharashtra",
+    "MN": "Manipur",
+    "ML": "Meghalaya",
+    "MZ": "Mizoram",
+    "NL": "Nagaland",
+    "OD": "Odisha",
+    "OR": "Odisha",
+    "PB": "Punjab",
+    "PY": "Puducherry",
+    "RJ": "Rajasthan",
+    "SK": "Sikkim",
+    "TN": "Tamil Nadu",
+    "TG": "Telangana",
+    "TR": "Tripura",
+    "UP": "Uttar Pradesh",
+    "UR": "Uttarakhand",
+    "UT": "Uttarakhand",
+    "WB": "West Bengal",
+}
+
+STATE_NOTES = {
+    "DD": "Legacy territory code; does not establish the current registered office.",
+    "DN": "Legacy territory code; does not establish the current registered office.",
+    "JK": "Encoded regional code; it does not distinguish the current location within Jammu and Kashmir or Ladakh.",
+}
