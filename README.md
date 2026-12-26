@@ -1,128 +1,220 @@
-# RegistryCheck · CIN & LLPIN Checker
+# RegistryCheck — CIN & LLPIN Checker
 
-A lightweight full-stack validation tool for Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs), built for a FileSure engineering assessment.
+A professional full-stack validation and decoding tool for Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs), developed for the FileSure engineering assessment.
 
-**Format validation only.** A passing identifier is not proof of registration, current listing, legal identity, or active status. This tool checks the supported identifier structure and decodes encoded fields without accessing live MCA records.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?logo=javascript&logoColor=black)
+![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?logo=githubactions&logoColor=white)
 
-**Live demo:** pending publication. [GitHub repository](https://github.com/Adyaprana/filesure-cin-checker) · [Original plan](PLANNING.md) · [Test runs](https://github.com/Adyaprana/filesure-cin-checker/actions) Local startup and deployment instructions below.
+## Live Application & Submission Links
+
+- [Live Application](https://filesure-cin-checker-delta.vercel.app/)
+- [GitHub Repository](https://github.com/Adyaprana/filesure-cin-checker)
+- [Interactive API Documentation](https://filesure-cin-checker-delta.vercel.app/docs)
+- [Backend Health Check](https://filesure-cin-checker-delta.vercel.app/health)
+
+> **Format validation only:** A passing identifier is not proof of registration, current listing, legal identity, compliance, or active company status. RegistryCheck validates supported identifier structures and decodes their embedded information without accessing live MCA records.
+
+## Overview
+
+RegistryCheck simplifies the process of understanding Indian company and LLP identifiers.
+
+Users can paste multiple CINs and LLPINs, receive detailed validation results, identify formatting errors, and understand the information encoded within each identifier through a clean and responsive web interface.
+
+The application is designed for chartered accountants, lawyers, business owners, compliance professionals, and anyone working with Indian corporate records.
 
 ## Features
-- Paste up to 500 identifiers, one per line.
-- Preserve input order, trim surrounding whitespace, normalize ASCII lowercase.
-- Field-specific validation errors and multiple errors per record.
-- Decode listing status, industry code, state, year, classification and ROC registration number when encoded.
-- LLPIN prefix/suffix separately decoded; unavailable CIN fields explicitly marked.
-- Duplicate warnings, batch summary, filtering and 50-row pagination.
-- Responsive layout with desktop table and mobile cards, accessible forms, loading/error feedback and keyboard shortcut.
-- REST API, interactive Swagger, health endpoint, bounded requests and no identifier persistence.
 
-## Technology stack
-Python 3.12, FastAPI, Pydantic 2, Uvicorn, HTML5/CSS3, vanilla JavaScript, Fetch, unittest/pytest-compatible automated tests, HTTPX, Git/GitHub Actions, Render deployment blueprint.
+- Bulk validation of up to 500 identifiers.
+- CIN and LLPIN identification.
+- Automatic whitespace and lowercase normalization.
+- Field-specific validation errors.
+- Multiple error detection for individual records.
+- Listed and unlisted company identification.
+- State and Union Territory decoding.
+- Incorporation year extraction.
+- Company classification decoding.
+- Industry code and ROC registration number extraction.
+- Duplicate identifier detection.
+- Batch validation summary.
+- Result filtering and pagination.
+- Responsive desktop and mobile interfaces.
+- REST API with interactive Swagger documentation.
+- Request size limits and safe error handling.
+- No database or identifier persistence.
 
-## Architecture
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| Data Validation | Pydantic |
+| Frontend | HTML5, CSS3, JavaScript |
+| API Integration | REST API, Fetch API |
+| Application Server | Uvicorn |
+| Testing | Pytest, Unittest, HTTPX, Playwright |
+| API Documentation | Swagger, OpenAPI |
+| CI | GitHub Actions |
+| Version Control | Git, GitHub |
+| Deployment | Vercel |
+
+## Application Architecture
 
 ```mermaid
 flowchart TD
-    A[User enters CINs and LLPINs] --> B[Vanilla JS frontend]
+    A[User enters CINs and LLPINs] --> B[JavaScript Frontend]
     B -->|POST JSON| C[FastAPI REST API]
-    C --> D[Pydantic request validation]
-    D --> E[Identifier validation service]
-    F[State and company type mappings] --> E
-    E --> G[Structured JSON response]
-    G --> H[Results dashboard]
+    C --> D[Pydantic Request Validation]
+    D --> E[Identifier Validation Service]
+    F[State and Company Type Mappings] --> E
+    E --> G[Structured JSON Response]
+    G --> H[Results Dashboard]
 ```
 
-API boundary controls shape/limits. Validator performs normalizing, candidate classification, checking and decoding. Constants hold the supported lookup data. Frontend renders JSON safely. A database is unnecessary.
+The application follows a modular architecture with clear separation of responsibilities.
 
-## Run locally
+- **Frontend:** Handles user input, API requests, accessibility, filtering and result visualization.
+- **Router:** Defines API endpoints and communicates with the validation service.
+- **Schemas:** Validate incoming requests and structure API responses.
+- **Service:** Implements identifier normalization, parsing, validation and decoding.
+- **Constants:** Maintain supported state codes, company classifications and application limits.
 
-### Windows PowerShell
-```powershell
-cd "C:\A_MY THINGS\001\filesure-cin-checker"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-python -m uvicorn app.main:app --reload
+The frontend and backend are served through the same FastAPI application, reducing deployment complexity and eliminating unnecessary cross-origin configuration.
+
+## Understanding CIN
+
+A Corporate Identity Number is a 21-character alphanumeric identifier.
+
+Example:
+
+```text
+L | 17110 | MH | 1973 | PLC | 019786
 ```
-
-If PowerShell blocks activation, use `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt` and `.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload`.
-
-### macOS/Linux
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python -m uvicorn app.main:app --reload
-```
-
-Open [checker](http://127.0.0.1:8000/), [Swagger](http://127.0.0.1:8000/docs) or [health check](http://127.0.0.1:8000/health).
-
-## Identifier structure and research
-
-`L | 17110 | MH | 1973 | PLC | 019786`
 
 | Segment | Meaning |
 |---|---|
-| L | Listing status (L listed, U unlisted) |
-| 17110 | Five-digit industry code |
-| MH | Registered-region state code |
-| 1973 | Incorporation year |
-| PLC | Company classification |
-| 019786 | Six-digit registration number |
+| L | Listed company; U represents unlisted |
+| 17110 | Industry code |
+| MH | Maharashtra |
+| 1973 | Year of incorporation |
+| PLC | Public limited company |
+| 019786 | ROC registration number |
 
-An LLPIN like `AAA-1234` has an alphabetic prefix, hyphen, and numeric suffix. It does not encode the CIN fields.
+The checker supports 12 company classifications and 38 state/UT codes, including documented aliases and historical territory codes.
 
-The checker supports 12 classifications and 38 state/UT codes, including OR/OD and UR/UT aliases and legacy territory labels. Refer to [research and sources](docs/research.md) for the actual lookup and limitations, including FLC's conflicting descriptions. Only the raw industry code is displayed; no guessed activity names.
+Refer to [Research and Sources](docs/research.md) for mapping evidence, terminology differences and known limitations.
 
-## API
-| Method | Endpoint | Purpose |
+## Understanding LLPIN
+
+An LLPIN follows a different identifier structure.
+
+```text
+AAA-1234
+```
+
+- Three alphabetic characters.
+- One hyphen.
+- Four numeric characters.
+
+An LLPIN does not directly encode the incorporation year, state, industry code or CIN-style company classification.
+
+RegistryCheck explicitly identifies unavailable information instead of generating inaccurate data.
+
+## API Documentation
+
+### Available Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | / | UI |
-| GET | /health | Health status |
-| POST | /api/v1/validate | Batch format validation |
-| GET | /docs | Interactive Swagger |
+| GET | `/` | Web application |
+| GET | `/health` | Backend health status |
+| GET | `/docs` | Interactive Swagger documentation |
+| POST | `/api/v1/validate` | Bulk identifier validation |
 
-Example request:
+### Example Request
+
 ```json
-{"identifiers":["L17110MH1973PLC019786","AAA-1234","AAA1234"]}
+{
+  "identifiers": [
+    "L17110MH1973PLC019786",
+    "AAA-1234",
+    "AAA1234"
+  ]
+}
 ```
 
-Example response summary:
+### Example Response Summary
+
 ```json
-{"total":3,"valid":2,"invalid":1,"companies":1,"llps":2,"unknown":0}
+{
+  "total": 3,
+  "valid": 2,
+  "invalid": 1,
+  "companies": 1,
+  "llps": 2,
+  "unknown": 0
+}
 ```
 
-Each response row includes index, original_input, normalized_identifier, entity_type, format_valid, listing_status, industry_code, state_code, state_name, incorporation_year, company_type_code, company_type_description, registration_number, llpin_prefix, llpin_suffix, duplicate_of, errors, warnings, and verification_status. A null field is absent/unreliable. Each issue contains code, field and message. `verification_status` is always `not_verified`. Entity counts include recognizable malformed candidates; unknown count completes the total. Blank entries are ignored, indexes retain positions in submitted array.
+Each result includes:
 
-For full API schema and testing, open /docs.
+- Original and normalized identifier.
+- Entity type.
+- Format validity.
+- Listing status.
+- State code and name.
+- Industry code.
+- Incorporation year.
+- Company classification.
+- Registration number.
+- LLPIN prefix and suffix.
+- Errors and warnings.
+- Duplicate reference.
+- Verification status.
 
-### Example curl (bash)
-```sh
-curl -X POST http://127.0.0.1:8000/api/v1/validate \
+The `verification_status` remains `not_verified` because the application does not perform official MCA registration verification.
+
+### Test the Live API
+
+```bash
+curl -X POST https://filesure-cin-checker-delta.vercel.app/api/v1/validate \
   -H "Content-Type: application/json" \
   -d '{"identifiers":["L17110MH1973PLC019786","AAA-1234","AAA1234"]}'
 ```
 
-### Error contract
-- HTTP 200: valid request, even with invalid-format rows.
-- HTTP 422: missing/incorrect schema, no nonblank entries, over 500 array entries or over 128 characters per string.
-- HTTP 413: body exceeds 512 KiB (actual streamed bytes bounded).
-- HTTP 500: unexpected server failure; UI handles it and preserves the input.
+### Error Handling
 
-## Project structure
+| HTTP Status | Description |
+|---|---|
+| 200 | Request processed, including invalid identifier results |
+| 413 | Request exceeds the 512 KiB body limit |
+| 422 | Invalid request structure or input constraints |
+| 500 | Unexpected server error |
+
+## Project Structure
 
 ```text
 filesure-cin-checker/
 ├── app/
 │   ├── main.py
-│   ├── routers/validation.py
-│   ├── schemas/validation.py
-│   ├── services/validator.py
-│   └── constants/{states,company_types,limits}.py
+│   ├── routers/
+│   │   └── validation.py
+│   ├── services/
+│   │   └── validator.py
+│   ├── schemas/
+│   │   └── validation.py
+│   └── constants/
+│       ├── states.py
+│       ├── company_types.py
+│       └── limits.py
 ├── static/
 │   ├── index.html
-│   ├── css/style.css
-│   └── js/app.js
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
 ├── tests/
 │   ├── test_validator.py
 │   ├── test_api.py
@@ -133,58 +225,182 @@ filesure-cin-checker/
 │   ├── decisions.md
 │   ├── phases.md
 │   ├── testing.md
-│   ├── test-output.txt
-│   ├── http-test-output.txt
 │   └── screenshots/
-├── ai-chats/implementation-notes.md
-├── .github/workflows/tests.yml
+├── ai-chats/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── render.yaml
-└── .python-version
+├── .python-version
+└── README.md
 ```
 
-## Tests and screenshots
+## Installation and Local Development
 
-```sh
+### Clone the Repository
+
+```bash
+git clone https://github.com/Adyaprana/filesure-cin-checker.git
+cd filesure-cin-checker
+```
+
+### Windows
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m uvicorn app.main:app --reload
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m uvicorn app.main:app --reload
+```
+
+### Local Endpoints
+
+- Application: http://127.0.0.1:8000/
+- Swagger: http://127.0.0.1:8000/docs
+- Health: http://127.0.0.1:8000/health
+
+## Testing and Quality Assurance
+
+Run automated tests with:
+
+```bash
 python -m pytest -q
+```
+
+Alternatively:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Run HTTP smoke tests:
+
+```bash
 python tests/http_smoke.py
 ```
 
-The [GitHub Actions run](https://github.com/Adyaprana/filesure-cin-checker/actions/runs/51953079872) passed 54 pytest tests, eight HTTP smoke checks and the Chromium suite. See [test evidence](docs/testing.md).
+### Recorded Test Results
 
-### Screenshots
+| Test Category | Result |
+|---|---|
+| Validator tests | 38 passed |
+| API tests | 16 passed |
+| Total automated tests | 54 passed |
+| HTTP smoke checks | 8 passed |
+| Chromium browser checks | Passed in GitHub Actions |
 
-![Desktop results with a mixed batch](docs/screenshots/desktop-results.png)
+The deployed application was also checked using a mixed batch of six identifiers, successfully returning four valid and two invalid results, including duplicate warnings and detailed validation errors.
 
-[Empty checker](docs/screenshots/desktop-empty.png) · [Mobile results](docs/screenshots/mobile-results.png)
+- [GitHub Actions Test Run](https://github.com/Adyaprana/filesure-cin-checker/actions/runs/51953079872)
+- [Detailed Testing Documentation](docs/testing.md)
 
-## Deployment (public preview)
+### Application Screenshots
 
-1. Use this repository or a fork under your GitHub account.
-2. Check the Actions tab for pytest and Chromium runs. Download the screenshots artifact when available.
-3. Sign in to Render, create a Blueprint from that repository or a Python Web Service and enter:
-   - Build: `pip install -r requirements.txt`
-   - Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - Health check: `/health`
-   - Python 3.12 (root .python-version)
-   - Free preview plan if available.
-4. Once the deployment succeeds, verify actual public root, /health, /docs, POST validation and mobile rendering. Add the real URL and public repository link to this README and commit.
-5. Free Render hosting is for previews and may sleep; do not rely on it as production hosting. See [FastAPI deployment](https://render.com/docs/deploy-fastapi), [free plan limitations](https://render.com/docs/free) and [Python version](https://render.com/docs/python-version).
+![Desktop Results](docs/screenshots/desktop-results.png)
 
-## Design decisions and known limitations
+- [Desktop Empty State](docs/screenshots/desktop-empty.png)
+- [Mobile Results](docs/screenshots/mobile-results.png)
 
-- No MCA registration verification, database, authentication, tracking or paid APIs. The front end never sends identifiers to an external data service.
-- Supported mappings are evidence-informed, not a definitive official dictionary. A syntactically matching unknown state/classification is rejected by this checker, not proof of an unissued CIN. No claim about actual present-day company location.
-- CIN-like candidate detection is heuristic for damaged IDs; wrong-length records are not positionally decoded.
-- No arbitrary minimum year beyond positive four-digit year, no undocumented all-zero or classification/listing cross-field rejection, no industry descriptions.
-- Public deployment and a manual accessibility review remain pending. CSV export is deliberately deferred.
-- See [technical decisions](docs/decisions.md), [phase reports](docs/phases.md), [AI collaboration summary](ai-chats/implementation-notes.md) and [research](docs/research.md).
+## Performance and Security
 
-## Official references
-- [MCA portal](https://www.mca.gov.in/)
+- Backend-controlled validation.
+- Maximum 500 identifiers per request.
+- Maximum 128 characters per input identifier.
+- Maximum 512 KiB request body.
+- Safe rendering of user-provided content.
+- Structured error handling.
+- No storage of submitted identifiers.
+- No authentication or external paid API dependencies.
+- Same-origin frontend and backend communication.
+
+## Design Decisions
+
+The project prioritizes:
+
+1. Correctness over unnecessary complexity.
+2. Clear validation feedback instead of generic errors.
+3. A professional interface suitable for compliance-related workflows.
+4. A modular backend that is easy to maintain and extend.
+5. Transparent communication of validation limitations.
+6. Minimal dependencies and straightforward deployment.
+7. Responsible and evidence-based AI-assisted development.
+
+Additional decision records are available in [Technical Decisions](docs/decisions.md).
+
+## Deployment
+
+RegistryCheck is publicly deployed on Vercel.
+
+**Live URL:** https://filesure-cin-checker-delta.vercel.app/
+
+Vercel hosts the FastAPI backend and frontend together, allowing users to access the application without authentication.
+
+An alternative Render deployment configuration is also included through `render.yaml`.
+
+## Known Limitations
+
+- Format validation does not establish official MCA registration.
+- Industry codes are displayed without potentially inaccurate industry descriptions.
+- Some historical state and classification codes have inconsistent terminology across available sources.
+- LLPINs do not encode the same information as CINs.
+- Unsupported state or company codes are reported as unrecognized by this checker.
+- CSV export and live MCA database integration are outside the current project scope.
+- A comprehensive independent accessibility audit has not been performed.
+
+## AI-Assisted Development
+
+This project was developed through an AI-assisted engineering workflow covering:
+
+- Requirements analysis.
+- Research and technical planning.
+- Architecture decisions.
+- Backend implementation.
+- Frontend development.
+- API integration.
+- Automated testing.
+- Debugging and deployment verification.
+
+Development decisions, implementation notes and genuine exported AI conversations are maintained separately in the [AI Chats](ai-chats/) folder as part of the FileSure assessment requirements.
+
+## Research and References
+
+- [Ministry of Corporate Affairs](https://www.mca.gov.in/)
 - [MCA Corporate Data Management](https://mcacdm.nic.in/company-master-details)
-- [Government ASI manual](https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/asi_instruction_manual_1.pdf#page=24)
-- [FIU-IND reporting manual](https://www.fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf#page=70)
+- [Government ASI Instruction Manual](https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/asi_instruction_manual_1.pdf#page=24)
+- [FIU-IND Reporting Manual](https://www.fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf#page=70)
 - [MCA LLP Form 3 FAQ](https://www.mca.gov.in/content/dam/mca/pdf/Revised-Filing-Steps-and-FAQs-of-Form-3-LLP-20230607.pdf#page=4)
-- Additional citations and uncertainties: [docs/research.md](docs/research.md)
+- [Complete Research Documentation](docs/research.md)
+
+## About the Developer
+
+### Adyaprana Pradhan
+
+**Software Engineer | Python Backend Developer**
+
+I am passionate about building reliable backend systems, scalable APIs, and practical full-stack applications that solve real-world problems.
+
+I developed RegistryCheck as part of the FileSure engineering assessment to demonstrate my understanding of backend engineering, API design, structured data validation, frontend-backend integration, testing, and responsible AI-assisted software development.
+
+My objective was to create a technically reliable, accessible, and user-friendly compliance utility while maintaining clean architecture, transparent validation rules, and a professional user experience.
+
+### Connect With Me
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-adyaprana.com-000000?style=for-the-badge)](https://adyaprana.com/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Adyaprana_Pradhan-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/adyaprana21/)
+[![GitHub](https://img.shields.io/badge/GitHub-Adyaprana-181717?style=for-the-badge&logo=github)](https://github.com/Adyaprana)
+[![LeetCode](https://img.shields.io/badge/LeetCode-Adyaprana-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/Adyaprana/)
+
+---
+
+Developed by **Adyaprana Pradhan** for the **FileSure Engineering Assessment — December 2026**.
