@@ -1,3 +1,9 @@
+# GitHub verification update
+
+The [public repository](https://github.com/Adyaprana/filesure-cin-checker) now includes the application and [screenshots](../docs/screenshots/README.md). The first browser run exposed a CSP conflict in the test. Switching to Playwright locator assertions preserved the security policy. See the [GitHub Actions run](https://github.com/Adyaprana/filesure-cin-checker/actions/runs/51953079872) for the successful rerun. All 54 pytest tests passed, along with the HTTP and Chromium checks. Render deployment and a full accessibility audit are pending.
+
+## Original local development record
+
 # Testing and verification evidence
 
 ## Actual execution

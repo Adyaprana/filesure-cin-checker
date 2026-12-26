@@ -151,9 +151,13 @@ python -m pytest -q
 python tests/http_smoke.py
 ```
 
-Actual execution in the provided environment: **54 passed** (38 validator + 16 API) using `python -m unittest discover -s tests -v`, because pytest installation was unavailable. Eight real HTTP smoke checks passed. See [test evidence and reproduction](docs/testing.md). Pytest compatible tests and GitHub Actions config are included; CI has not yet run.
+The [GitHub Actions run](https://github.com/Adyaprana/filesure-cin-checker/actions/runs/51953079872) passed 54 pytest tests, eight HTTP smoke checks and the Chromium suite. See [test evidence](docs/testing.md).
 
-**Screenshots:** browser rendering could not be verified because Chromium was missing. Follow [screenshot generation steps](docs/screenshots/README.md) and [testing instructions](docs/testing.md) to generate and verify genuine screenshots. The browser test script is provided but has not completed. No fake screenshots or accessibility audit scores.
+### Screenshots
+
+![Desktop results with a mixed batch](docs/screenshots/desktop-results.png)
+
+[Empty checker](docs/screenshots/desktop-empty.png) · [Mobile results](docs/screenshots/mobile-results.png)
 
 ## Deployment (public preview)
 
@@ -174,7 +178,7 @@ Actual execution in the provided environment: **54 passed** (38 validator + 16 A
 - Supported mappings are evidence-informed, not a definitive official dictionary. A syntactically matching unknown state/classification is rejected by this checker, not proof of an unissued CIN. No claim about actual present-day company location.
 - CIN-like candidate detection is heuristic for damaged IDs; wrong-length records are not positionally decoded.
 - No arbitrary minimum year beyond positive four-digit year, no undocumented all-zero or classification/listing cross-field rejection, no industry descriptions.
-- Browser verification and public deployment pending. CSV export is deliberately deferred.
+- Public deployment and a manual accessibility review remain pending. CSV export is deliberately deferred.
 - See [technical decisions](docs/decisions.md), [phase reports](docs/phases.md), [AI collaboration summary](ai-chats/implementation-notes.md) and [research](docs/research.md).
 
 ## Official references
