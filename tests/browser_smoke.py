@@ -4,7 +4,7 @@ Run with the app at 127.0.0.1:8765; set CHROMIUM_PATH if using system Chromium.
 """
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = os.environ.get("CHECKER_BASE_URL", "http://127.0.0.1:8765")
@@ -55,7 +55,7 @@ def verify():
         page.locator("#identifiers").fill("<img src=x onerror=alert(1)>")
         assert page.locator("#previous-results").is_visible()
         page.get_by_role("button", name="Validate identifiers").click()
-        page.wait_for_function("document.getElementById('total-count').textContent === '1'")
+        expect(page.locator("#total-count")).to_have_text("1")
         assert page.locator("#result-rows").inner_text().find("<IMG SRC=X ONERROR=ALERT(1)>") >= 0
         assert page.locator("#result-rows img").count() == 0
         print("PASS hostile input rendered as literal text, stale result indicator")
@@ -64,7 +64,7 @@ def verify():
         assert "limit is 500" in page.locator("#input-error").inner_text()
         page.locator("#identifiers").fill("\n".join(["AAA-1234"] * 500))
         page.get_by_role("button", name="Validate identifiers").click()
-        page.wait_for_function("document.getElementById('total-count').textContent === '500'")
+        expect(page.locator("#total-count")).to_have_text("500")
         assert page.locator("#result-rows tr").count() == 50
         page.get_by_role("button", name="Next").click()
         assert page.locator("#page-label").inner_text() == "Page 2 of 10"
@@ -72,13 +72,13 @@ def verify():
         page.route("**/api/v1/validate", lambda route: route.abort())
         page.locator("#identifiers").fill("AAA-1234")
         page.get_by_role("button", name="Validate identifiers").click()
-        page.wait_for_function("document.getElementById('input-error').textContent.includes('Could not connect')")
+        expect(page.locator("#input-error")).to_contain_text("Could not connect")
         assert page.locator("#identifiers").input_value() == "AAA-1234"
         assert page.locator("#validate-button").is_enabled()
         page.unroute("**/api/v1/validate")
         page.route("**/api/v1/validate", lambda route: route.fulfill(status=500, content_type="application/json", body='{"detail":"error"}'))
         page.get_by_role("button", name="Validate identifiers").click()
-        page.wait_for_function("document.getElementById('input-error').textContent.includes('could not process')")
+        expect(page.locator("#input-error")).to_contain_text("could not process")
         assert page.locator("#identifiers").input_value() == "AAA-1234"
         page.unroute("**/api/v1/validate")
         print("PASS network and simulated backend error: input preserved")
